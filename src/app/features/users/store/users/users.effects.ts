@@ -1,12 +1,10 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { Store } from '@ngrx/store';
 import { of } from 'rxjs';
-import { catchError, filter, map, switchMap, withLatestFrom } from 'rxjs/operators';
+import { catchError, map, switchMap } from 'rxjs/operators';
 import { JsonPlaceholderService } from '../../services/json-placeholder.service';
 import { httpErrorMessage } from '../../utils/http-error-message';
-import { AppState } from '../app.state';
-import { selectUser } from '../ui/ui.actions';
+import { selectUser } from '../users-ui/users-ui.actions';
 import {
   loadPosts,
   loadPostsFailure,
@@ -15,13 +13,11 @@ import {
   loadUsersFailure,
   loadUsersSuccess,
 } from './users.actions';
-import { selectUsersState } from './users.selectors';
 
 @Injectable()
 export class UsersEffects {
   private readonly actions$ = inject(Actions);
   private readonly api = inject(JsonPlaceholderService);
-  private readonly store = inject(Store<AppState>);
 
   loadUsers$ = createEffect(() =>
     this.actions$.pipe(
@@ -35,16 +31,11 @@ export class UsersEffects {
     ),
   );
 
-  /** When a user is selected, request posts only if not already loading or cached. */
+  /** Every select dispatches a posts load (no success/loading skip in the store). */
   requestPostsOnSelect$ = createEffect(() =>
     this.actions$.pipe(
       ofType(selectUser),
-      withLatestFrom(this.store.select(selectUsersState)),
-      filter(([action, usersState]) => {
-        const status = usersState.postsStatusByUserId[action.userId];
-        return status !== 'loading' && status !== 'success';
-      }),
-      map(([action]) => loadPosts({ userId: action.userId })),
+      map((action) => loadPosts({ userId: action.userId })),
     ),
   );
 

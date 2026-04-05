@@ -21,15 +21,15 @@
 .tile {
   cursor: pointer;
   outline-offset: 2px;
-}
 
-.tile:focus-visible {
-  outline: 2px solid var(--mat-sys-primary, #1a73e8);
-}
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+  }
 
-.tile--selected {
-  border-color: var(--mat-sys-primary, #1a73e8);
-  box-shadow: 0 0 0 1px var(--mat-sys-primary, #1a73e8);
+  &--selected {
+    border-color: var(--mat-sys-primary);
+    box-shadow: 0 0 0 1px var(--mat-sys-primary);
+  }
 }
 
 .centered {
@@ -58,20 +58,22 @@
 
 .drawer-sub {
   margin: 0;
-  color: var(--mat-sys-on-surface-variant, #666);
+  color: var(--mat-sys-on-surface-variant);
 }
 
-.drawer-section h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-}
+.drawer-section {
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+  }
 
-.drawer-section p {
-  margin: 0.25rem 0;
+  p {
+    margin: 0.25rem 0;
+  }
 }
 
 .muted {
-  color: var(--mat-sys-on-surface-variant, #666);
+  color: var(--mat-sys-on-surface-variant);
   font-size: 0.875rem;
 }
 
@@ -83,5 +85,5 @@
 }
 
 .error {
-  color: var(--mat-sys-error, #b3261e);
+  color: var(--mat-sys-error);
 }

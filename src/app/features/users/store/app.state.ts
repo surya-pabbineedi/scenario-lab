@@ -1,7 +1,7 @@
-import { UiState } from './ui/ui.reducer';
+import { UsersUiState } from './users-ui/users-ui.reducer';
 import { UsersState } from './users/users.reducer';
 
 export interface AppState {
   users: UsersState;
-  ui: UiState;
+  usersUi: UsersUiState;
 }

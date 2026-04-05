@@ -1,6 +1,6 @@
 import { createSelector } from '@ngrx/store';
 import { AppState } from '../app.state';
-import { selectSelectedUserId } from '../ui/ui.selectors';
+import { selectSelectedUserId } from '../users-ui/users-ui.selectors';
 import { LoadStatus } from './users.reducer';
 
 export const selectUsersState = (state: AppState) => state.users;

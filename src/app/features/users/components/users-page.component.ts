@@ -7,8 +7,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDrawer, MatDrawerContainer, MatDrawerContent } from '@angular/material/sidenav';
 import { Store } from '@ngrx/store';
 import { AppState } from '../store/app.state';
-import { closeDrawer, selectUser } from '../store/ui/ui.actions';
-import { selectDrawerOpen, selectSelectedUserId } from '../store/ui/ui.selectors';
+import { closeDrawer, selectUser } from '../store/users-ui/users-ui.actions';
+import { selectDrawerOpen, selectSelectedUserId } from '../store/users-ui/users-ui.selectors';
 import { loadUsers } from '../store/users/users.actions';
 import {
   selectPostsErrorForSelectedUser,
@@ -33,7 +33,7 @@ import {
     MatDrawerContent,
   ],
   templateUrl: './users-page.component.html',
-  styleUrl: './users-page.component.css',
+  styleUrl: './users-page.component.scss',
 })
 export class UsersPageComponent implements OnInit {
   private readonly store = inject(Store<AppState>);

@@ -1,18 +1,18 @@
 import { createReducer, on } from '@ngrx/store';
-import { closeDrawer, selectUser } from './ui.actions';
+import { closeDrawer, selectUser } from './users-ui.actions';
 
-export interface UiState {
+export interface UsersUiState {
   selectedUserId: number | null;
   drawerOpen: boolean;
 }
 
-export const initialUiState: UiState = {
+export const initialUsersUiState: UsersUiState = {
   selectedUserId: null,
   drawerOpen: false,
 };
 
-export const uiReducer = createReducer(
-  initialUiState,
+export const usersUiReducer = createReducer(
+  initialUsersUiState,
   on(selectUser, (state, { userId }) => ({
     ...state,
     selectedUserId: userId,

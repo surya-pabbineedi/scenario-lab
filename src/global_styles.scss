@@ -1,10 +1,15 @@
 /* Add application styles & imports to this file! */
 
+body {
+  font-family: Roboto, sans-serif;
+  color: var(--mat-sys-on-surface);
+}
+
 /* Push drawer: flex children default to min-width:auto and clip overflow instead of shrinking. */
 .users-drawer-shell.mat-drawer-container {
   width: 100%;
-}
 
-.users-drawer-shell.mat-drawer-container .mat-drawer-content {
-  min-width: 0;
+  .mat-drawer-content {
+    min-width: 0;
+  }
 }
