@@ -3,7 +3,10 @@ dist
 node_modules
 .env
 
-# Yarn (Berry); keep tracked: yarn.lock, .pnp.cjs, .pnp.loader.mjs, .yarn/releases, etc.
+# Yarn Berry; lockfile + release binary stay tracked under .yarn/
+# (PnP artifacts are ignored — this repo uses nodeLinker: node-modules for broad tool compatibility.)
+.pnp.cjs
+.pnp.loader.mjs
 package-lock.json
 .yarn/*
 !.yarn/patches
