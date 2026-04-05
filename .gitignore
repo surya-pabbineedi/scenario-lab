@@ -2,3 +2,12 @@
 dist
 node_modules
 .env
+
+# Yarn (Berry); keep tracked: yarn.lock, .pnp.cjs, .pnp.loader.mjs, .yarn/releases, etc.
+package-lock.json
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

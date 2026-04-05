@@ -31,12 +31,18 @@
             "outputPath": "dist/demo",
             "polyfills": [],
             "scripts": [],
-            "styles": ["src/global_styles.css"],
+            "styles": [
+              "@angular/material/prebuilt-themes/azure-blue.css",
+              "src/global_styles.css"
+            ],
             "tsConfig": "tsconfig.app.json"
           }
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4400
+          },
           "configurations": {
             "development": {
               "buildTarget": "demo:build:development"

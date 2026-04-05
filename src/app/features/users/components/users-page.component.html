@@ -1,0 +1,98 @@
+<mat-drawer-container class="shell users-drawer-shell" [hasBackdrop]="false">
+  <mat-drawer-content>
+    <main class="main">
+      <h1>Users</h1>
+      @if (listStatus() === 'loading') {
+        <div class="centered">
+          <mat-progress-spinner diameter="48" mode="indeterminate" />
+        </div>
+      } @else if (listError(); as err) {
+        <p class="error" role="alert">{{ err }}</p>
+      } @else {
+        <div class="tiles" role="list">
+          @for (user of users(); track user.id) {
+            <mat-card
+              class="tile"
+              appearance="outlined"
+              role="listitem"
+              [class.tile--selected]="selectedUserId() === user.id"
+              tabindex="0"
+              (click)="onSelectUser(user.id)"
+              (keydown.enter)="onSelectUser(user.id)"
+              (keydown.space)="onSelectUser(user.id); $event.preventDefault()"
+            >
+              <mat-card-header>
+                <mat-card-title>{{ user.name }}</mat-card-title>
+                <mat-card-subtitle>{{ user.company.name }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <p>{{ user.email }}</p>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      }
+    </main>
+  </mat-drawer-content>
+  @if (drawerOpen()) {
+    <mat-drawer
+      position="end"
+      mode="push"
+      [opened]="true"
+      (openedChange)="onDrawerOpenedChange($event)"
+    >
+      <div class="drawer-inner">
+        @if (selectedUser(); as user) {
+          <header class="drawer-header">
+            <h2 class="drawer-title">{{ user.name }}</h2>
+            <p class="drawer-sub">&#64;{{ user.username }}</p>
+            <button matButton="filled" type="button" (click)="onCloseDrawer()">Close</button>
+          </header>
+          <mat-divider />
+          <section class="drawer-section" aria-label="Contact">
+            <h3>Contact</h3>
+            <p>{{ user.email }}</p>
+            <p>{{ user.phone }}</p>
+            <p>
+              <a [href]="'https://' + user.website" target="_blank" rel="noopener">{{ user.website }}</a>
+            </p>
+          </section>
+          <mat-divider />
+          <section class="drawer-section" aria-label="Address">
+            <h3>Address</h3>
+            <p>
+              {{ user.address.street }}, {{ user.address.suite }}<br />
+              {{ user.address.city }} {{ user.address.zipcode }}
+            </p>
+          </section>
+          <mat-divider />
+          <section class="drawer-section" aria-label="Company">
+            <h3>Company</h3>
+            <p>{{ user.company.name }}</p>
+            <p class="muted">{{ user.company.catchPhrase }}</p>
+          </section>
+          <mat-divider />
+          <section class="drawer-section" aria-label="Posts">
+            <h3>Posts</h3>
+            @if (postsStatus() === 'loading') {
+              <mat-progress-spinner diameter="36" mode="indeterminate" />
+            } @else if (postsError(); as err) {
+              <p class="error" role="alert">{{ err }}</p>
+            } @else if (posts(); as posts) {
+              <mat-list role="list">
+                @for (post of posts; track post.id) {
+                  <mat-list-item role="listitem">
+                    <span matListItemTitle>{{ post.title }}</span>
+                    <span matListItemLine class="post-body">{{ post.body }}</span>
+                  </mat-list-item>
+                }
+              </mat-list>
+            }
+          </section>
+        } @else {
+          <p class="muted">Select a user to see details.</p>
+        }
+      </div>
+    </mat-drawer>
+  }
+</mat-drawer-container>

@@ -1,1 +1,10 @@
 /* Add application styles & imports to this file! */
+
+/* Push drawer: flex children default to min-width:auto and clip overflow instead of shrinking. */
+.users-drawer-shell.mat-drawer-container {
+  width: 100%;
+}
+
+.users-drawer-shell.mat-drawer-container .mat-drawer-content {
+  min-width: 0;
+}
