@@ -1,0 +1,41 @@
+<mat-sidenav-container class="app-shell">
+  <mat-sidenav #nav mode="over" position="start" class="app-nav" [autoFocus]="false">
+    <div class="app-nav-header mat-typography">Menu</div>
+    <mat-nav-list>
+      <a
+        mat-list-item
+        routerLink="/"
+        routerLinkActive="app-nav-link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="nav.close()"
+      >
+        <span matListItemTitle>Users</span>
+      </a>
+      <a
+        mat-list-item
+        routerLink="/explore-git-users"
+        routerLinkActive="app-nav-link--active"
+        (click)="nav.close()"
+      >
+        <span matListItemTitle>Explore Git users</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="app-sidenav-content">
+    <mat-toolbar color="primary" class="app-toolbar">
+      <button
+        matIconButton
+        type="button"
+        aria-label="Open navigation menu"
+        (click)="nav.toggle()"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="app-title">Scenario Lab</span>
+    </mat-toolbar>
+    <main class="app-main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

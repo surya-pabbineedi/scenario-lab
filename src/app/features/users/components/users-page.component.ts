@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
@@ -21,9 +22,10 @@ import {
 } from '../store/users/users.selectors';
 
 @Component({
-  selector: 'app-root',
+  selector: 'app-users-page',
   imports: [
     MatButtonModule,
+    MatIconModule,
     MatCardModule,
     MatDividerModule,
     MatListModule,

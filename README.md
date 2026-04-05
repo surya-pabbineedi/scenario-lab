@@ -23,6 +23,7 @@ yarn start
 - **Users list** with loading and error states; selecting a user opens a **drawer** with profile fields and **posts** for that user.
 - **NgRx** flow for `loadUsers`, `selectUser`, and `loadPosts` / success / failure.
 - **Posts caching (intentionally naive):** `requestPostsOnSelect$` skips loading when posts for that user are already `'success'` (or `'loading'`).
+- **Explore Git users** (`/explore-git-users`): Candidate exercise from [angular-perks](https://github.com/surya-pabbineedi/angular-perks) / [StackBlitz](https://stackblitz.com/edit/angular-kitchen-sink-bxzyv4)—GitHub user autocomplete left intentionally rough (see on-page problem statement). Calls `https://api.github.com/search/users` from the browser—respect [GitHub rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) for unauthenticated use.
 
 Facilitator implementation plans for screening exercises: [`plans/`](plans/).
 

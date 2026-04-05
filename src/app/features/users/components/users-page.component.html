@@ -44,9 +44,21 @@
       <div class="drawer-inner">
         @if (selectedUser(); as user) {
           <header class="drawer-header">
-            <h2 class="drawer-title">{{ user.name }}</h2>
-            <p class="drawer-sub">&#64;{{ user.username }}</p>
-            <button matButton="filled" type="button" (click)="onCloseDrawer()">Close</button>
+            <div class="drawer-header-row">
+              <div class="drawer-header-text">
+                <h2 class="drawer-title">{{ user.name }}</h2>
+                <p class="drawer-sub">&#64;{{ user.username }}</p>
+              </div>
+              <button
+                matIconButton
+                type="button"
+                class="drawer-close"
+                aria-label="Close drawer"
+                (click)="onCloseDrawer()"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
           </header>
           <mat-divider />
           <section class="drawer-section" aria-label="Contact">

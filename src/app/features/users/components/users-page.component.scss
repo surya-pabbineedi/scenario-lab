@@ -1,5 +1,5 @@
 .shell {
-  min-height: 100vh;
+  min-height: calc(100vh - 64px);
 }
 
 .main {
@@ -45,10 +45,23 @@
 }
 
 .drawer-header {
+  margin: 0;
+}
+
+.drawer-header-row {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
   align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.drawer-header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.drawer-close {
+  flex-shrink: 0;
 }
 
 .drawer-title {

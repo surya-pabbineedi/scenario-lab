@@ -1,0 +1,42 @@
+.app-shell {
+  height: 100vh;
+}
+
+.app-nav {
+  width: min(280px, 85vw);
+}
+
+.app-nav-header {
+  padding: 1rem 1rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.app-nav-link--active {
+  background-color: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.app-sidenav-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.app-title {
+  margin-left: 0.25rem;
+  font-weight: 500;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  min-height: calc(100vh - 64px);
+}
