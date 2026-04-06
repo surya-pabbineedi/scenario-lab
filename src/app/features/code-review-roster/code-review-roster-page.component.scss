@@ -1,0 +1,128 @@
+  .shell {
+    padding: 1rem 1.5rem 2rem;
+    max-width: 40rem;
+    border-bottom: 2px solid #3949ab;
+  }
+
+  .headline {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #3949ab;
+  }
+
+  .intro {
+    margin: 0 0 1rem;
+    line-height: 1.5;
+    color: #616161;
+  }
+
+  .scenario-heading {
+    margin: 0 0 0.35rem;
+    line-height: 1.4;
+    color: #3949ab;
+  }
+
+  .scenario-copy {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 0.9375rem;
+    color: #616161;
+  }
+
+  .panel {
+    margin-bottom: 1rem;
+    border-left: 3px solid #3949ab;
+    padding-left: 0.75rem;
+  }
+
+  .search-field {
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #3949ab;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(57, 73, 171, 0.35);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #3949ab;
+    color: #3949ab;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background-color: #ffffff;
+  }
+
+  .section-rule {
+    margin: 1rem 0;
+    border-color: #e0e0e0;
+  }
+
+  .spinner-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+    border: 1px dashed #e0e0e0;
+  }
+
+  .error-line {
+    color: #c62828;
+    border-left: 3px solid #c62828;
+    padding-left: 0.5rem;
+  }
+
+  .user-list {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .user-row {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .user-name {
+    display: block;
+    font-weight: 500;
+    color: #3949ab;
+  }
+
+  .user-meta {
+    display: block;
+    font-size: 0.875rem;
+    color: #616161;
+  }
+
+  .manager-hint {
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #616161;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 0.75rem;
+  }
+
+  p {
+    margin-block: 0.85rem 1.35rem !important;
+    line-height: 1.85 !important;
+  }

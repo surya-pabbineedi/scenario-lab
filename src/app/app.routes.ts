@@ -27,4 +27,11 @@ export const routes: Routes = [
         (m) => m.AcronymExercisePageComponent,
       ),
   },
+  {
+    path: 'code-review-roster',
+    loadComponent: () =>
+      import('./features/code-review-roster/code-review-roster-page.component').then(
+        (m) => m.CodeReviewRosterPageComponent,
+      ),
+  },
 ];

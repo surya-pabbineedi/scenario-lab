@@ -27,8 +27,6 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
       </section>
       <mat-divider class="scenarios-page__divider" />
       <section class="scenarios-page__list" aria-label="Available scenarios">
-        <h2 class="scenarios-page__section-title">Where the problems live</h2>
-        <p class="scenarios-page__count">There are <strong>{{ scenarioCount }}</strong> scenarios below.</p>
         <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-1-title">
           <h3 id="scenarios-scenario-1-title" class="scenarios-page__card-title">Scenario 1: Phrase to acronym (functional TS)</h3>
           <p>
@@ -50,6 +48,19 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
           <p>
             <strong>Problem:</strong> after the first load, changing the feed via those links does not reliably load the
             correct stories. Something about how the route is read is too static for in-app navigation.
+          </p>
+          <h4 id="scenarios-scenario-2-1-title" class="scenarios-page__card-subtitle">Scenario 2.1: Unit tests after the feed fix</h4>
+          <p>
+            <strong>Where:</strong> <code>hacker-news-page.component.spec.ts</code> (and any harness you add). Optional
+            follow-on once you have addressed the feed problem above.
+          </p>
+          <p>
+            <strong>Problem:</strong> a common fix is to react to <code>ActivatedRoute</code> query params with an observable
+            instead of only reading <code>snapshot</code> in <code>ngOnInit</code>. The spec file currently stubs a static
+            snapshot only. After that production change, specs may fail, become misleading, or no longer prove the right
+            <code>loadStories</code> dispatches when the feed changes in-app. Update the tests (and test doubles) so they stay
+            honest: still assert correct feeds, including navigation-style changes, without brittle coupling to one lifecycle
+            hook if you move the dispatch.
           </p>
           <a mat-stroked-button color="primary" routerLink="/">Open Hacker News</a>
         </article>
@@ -76,6 +87,23 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
             behavior, error shapes, and telling the parent about a chosen user need hardening.
           </p>
           <a mat-stroked-button color="primary" routerLink="/explore-git-users">Open Explore Git users</a>
+        </article>
+        <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-5-title">
+          <h3 id="scenarios-scenario-5-title" class="scenarios-page__card-title">
+            Scenario 5: Code review — team roster (senior)
+          </h3>
+          <p>
+            <strong>Route:</strong> <code>/code-review-roster</code>. A small “team roster” screen backed by a public JSON
+            API. The feature is meant to look plausible at a glance but is <strong>not</strong> written to production
+            standards.
+          </p>
+          <p>
+            <strong>Problem:</strong> without changing behavior yet, review the implementation (component, template, HTTP,
+            storage, lifecycle) and call out what you would improve and why—architecture, typing, reliability, performance,
+            accessibility, security, and testability. Senior candidates should go beyond surface style and tie comments to
+            risk and maintainability. Refactoring is optional unless your facilitator asks for it.
+          </p>
+          <a mat-stroked-button color="primary" routerLink="/code-review-roster">Open code review roster</a>
         </article>
       </section>
     </div>
@@ -106,14 +134,6 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
     .scenarios-page__divider {
       margin: 1.25rem 0;
     }
-    .scenarios-page__list .scenarios-page__section-title {
-      margin-bottom: 0.35rem;
-    }
-    .scenarios-page__count {
-      margin: 0 0 0.75rem;
-      font-size: 0.9375rem;
-      color: var(--mat-sys-on-surface-variant);
-    }
     .scenarios-page__card {
       margin-bottom: 1.25rem;
       padding: 1rem 1.25rem;
@@ -126,6 +146,11 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
     .scenarios-page__card-title {
       margin: 0 0 0.5rem;
       font-size: 1.05rem;
+      font-weight: 500;
+    }
+    .scenarios-page__card-subtitle {
+      margin: 1rem 0 0.5rem;
+      font-size: 1rem;
       font-weight: 500;
     }
     .scenarios-page__card p {
@@ -142,6 +167,4 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
 })
 export class ScenariosPageComponent {
   readonly minutesPerScenario = DEFAULT_MINUTES_PER_SCENARIO;
-  /** Keep in sync with the number of scenario cards below. */
-  readonly scenarioCount = 4;
 }

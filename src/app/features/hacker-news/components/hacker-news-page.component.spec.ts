@@ -48,7 +48,51 @@ async function createComponent(options?: {
 }
 
 describe('HackerNewsPageComponent', () => {
-  it('dispatches loadStories on init using the feed query param (default top)', async () => {
+  describe('.ngOnInit', () => {
+    it('dispatches loadStories using the feed query param (default top)', async () => {
+      const fixture = await createComponent();
+      const store = TestBed.inject(Store);
+      const dispatchSpy = vi.spyOn(store, 'dispatch');
+
+      fixture.componentInstance.ngOnInit();
+
+      expect(dispatchSpy).toHaveBeenCalledWith(loadStories({ feed: 'top' }));
+    });
+
+    it('dispatches loadStories for new when query param is new', async () => {
+      const fixture = await createComponent({ feedQuery: 'new' });
+      const store = TestBed.inject(Store);
+      const dispatchSpy = vi.spyOn(store, 'dispatch');
+
+      fixture.componentInstance.ngOnInit();
+
+      expect(dispatchSpy).toHaveBeenCalledWith(loadStories({ feed: 'new' }));
+    });
+
+    it('maps past and jobs query params to the correct feed', async () => {
+      for (const feed of ['past', 'jobs'] as const) {
+        const fixture = await createComponent({ feedQuery: feed });
+        const store = TestBed.inject(Store);
+        const dispatchSpy = vi.spyOn(store, 'dispatch');
+
+        fixture.componentInstance.ngOnInit();
+
+        expect(dispatchSpy).toHaveBeenCalledWith(loadStories({ feed }));
+      }
+    });
+
+    it('treats an unknown feed query as top', async () => {
+      const fixture = await createComponent({ feedQuery: 'not-a-real-feed' });
+      const store = TestBed.inject(Store);
+      const dispatchSpy = vi.spyOn(store, 'dispatch');
+
+      fixture.componentInstance.ngOnInit();
+
+      expect(dispatchSpy).toHaveBeenCalledWith(loadStories({ feed: 'top' }));
+    });
+  });
+
+  it('dispatches loadStories on first detectChanges (default top)', async () => {
     const fixture = await createComponent();
     const store = TestBed.inject(Store);
     const dispatchSpy = vi.spyOn(store, 'dispatch');
@@ -57,7 +101,7 @@ describe('HackerNewsPageComponent', () => {
     expect(dispatchSpy).toHaveBeenCalledWith(loadStories({ feed: 'top' }));
   });
 
-  it('dispatches loadStories for new when query param is new', async () => {
+  it('dispatches loadStories on first detectChanges when query param is new', async () => {
     const fixture = await createComponent({ feedQuery: 'new' });
     const store = TestBed.inject(Store);
     const dispatchSpy = vi.spyOn(store, 'dispatch');

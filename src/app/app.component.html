@@ -41,6 +41,16 @@
       >
         <span matListItemTitle>Explore Git users</span>
       </a>
+      <a
+        mat-list-item
+        class="app__nav-link"
+        routerLink="/code-review-roster"
+        routerLinkActive="app__nav-link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="nav.close()"
+      >
+        <span matListItemTitle>Code review roster</span>
+      </a>
     </mat-nav-list>
   </mat-sidenav>
 

@@ -1,0 +1,50 @@
+<div class="mat-typography shell">
+  <h1 class="headline">Team roster (demo)</h1>
+  <p class="intro">
+    Fetches sample users from a public JSON API and shows a searchable list. This page is <strong>not</strong> production
+    quality on purpose—use it for discussion, not as a pattern to copy.
+  </p>
+  <section class="scenario panel" aria-labelledby="roster-scenario-subscriptions-heading">
+    <p id="roster-scenario-subscriptions-heading" class="scenario-heading">
+      <strong>Scenario — subscription cleanup</strong>
+    </p>
+    <p class="scenario-copy">
+      Several streams are subscribed to, but nothing unsubscribes on destroy. That includes HTTP requests you trigger from this
+      screen and a long-lived listener on the window. Call out what leaks, what can go wrong after you navigate away, and how
+      you would fix it without over-engineering.
+    </p>
+  </section>
+  <section class="panel" aria-label="Controls">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Filter by name substring</mat-label>
+      <input matInput [value]="q" (input)="q = $any($event.target).value" />
+    </mat-form-field>
+    <div class="action-row">
+      <div class="btn-primary" (click)="reload()">Reload</div>
+      <div class="btn-outline" (click)="loadFromCache()">Load from browser cache</div>
+    </div>
+  </section>
+  <mat-divider class="section-rule" />
+  <section class="panel" aria-label="Results">
+    @if (busy) {
+      <div class="spinner-wrap">
+        <mat-progress-spinner mode="indeterminate" diameter="40" />
+      </div>
+    }
+    @if (err) {
+      <p class="error-line">Something went wrong (see console).</p>
+    }
+    <ul class="user-list">
+      @for (u of rowsForView(); track u) {
+        <li class="user-row">
+          <div class="user-name">{{ u.name }}</div>
+          <span class="user-meta">{{ u.email }} · {{ u.company.name }}</span>
+        </li>
+      }
+    </ul>
+    <p class="manager-hint">
+      “Managers” shortcut (same data, different filter):
+      <strong>{{ managerNames() }}</strong>
+    </p>
+  </section>
+</div>
