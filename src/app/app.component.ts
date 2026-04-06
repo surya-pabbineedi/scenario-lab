@@ -8,6 +8,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  host: { class: 'app' },
   imports: [
     RouterOutlet,
     RouterLink,

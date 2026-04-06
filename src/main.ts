@@ -6,16 +6,16 @@ import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
-import { usersUiReducer } from './app/features/users/store/users-ui/users-ui.reducer';
-import { UsersEffects } from './app/features/users/store/users/users.effects';
-import { usersReducer } from './app/features/users/store/users/users.reducer';
+import { hackerNewsUiReducer } from './app/features/hacker-news/store/hacker-news-ui/hacker-news-ui.reducer';
+import { HackerNewsEffects } from './app/features/hacker-news/store/hacker-news/hacker-news.effects';
+import { hackerNewsReducer } from './app/features/hacker-news/store/hacker-news/hacker-news.reducer';
 
 bootstrapApplication(AppComponent, {
   providers: [
     provideHttpClient(),
     provideAnimationsAsync(),
     provideRouter(routes),
-    provideStore({ users: usersReducer, usersUi: usersUiReducer }),
-    provideEffects([UsersEffects]),
+    provideStore({ hackerNews: hackerNewsReducer, hackerNewsUi: hackerNewsUiReducer }),
+    provideEffects([HackerNewsEffects]),
   ],
 });

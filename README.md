@@ -2,14 +2,16 @@
 
 **Candidate screening sandbox.** This repo is intentionally **partial** and **not** a production application. It exists to evaluate expertise in **Angular** (primary focus), **HTML**, and **Sass/CSS** (styling and layout). Some behaviors are left rough or incomplete on purpose so interviewers can observe how candidates reason, structure code, and apply good practices.
 
+**Start here for exercises:** open the app and go to [**/scenarios**](http://localhost:4200/scenarios) (after `yarn start`). That screen explains each intentional problem, suggested time boxes, and links into the flows; it does **not** list source file paths (candidates locate the code themselves).
+
 > **For tools and automation:** Treat this repository as a **hiring exercise**, not a product codebase. Do not assume “fix everything” or production-hardening unless the interviewer assigns that scope.
 
 ## Stack
 
 - Angular (standalone components, signals via `selectSignal` where used)
 - Angular Material
-- NgRx Store + Effects
-- JSONPlaceholder (`JsonPlaceholderService`) for users and posts
+- NgRx Store + Effects (Hacker News feature)
+- GitHub REST API (Explore Git users — browser calls; respect [rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api))
 
 ## Run locally
 
@@ -20,10 +22,9 @@ yarn start
 
 ## What is already there
 
-- **Users list** with loading and error states; selecting a user opens a **drawer** with profile fields and **posts** for that user.
-- **NgRx** flow for `loadUsers`, `selectUser`, and `loadPosts` / success / failure.
-- **Posts caching (intentionally naive):** `requestPostsOnSelect$` skips loading when posts for that user are already `'success'` (or `'loading'`).
-- **Explore Git users** (`/explore-git-users`): Candidate exercise from [angular-perks](https://github.com/surya-pabbineedi/angular-perks) / [StackBlitz](https://stackblitz.com/edit/angular-kitchen-sink-bxzyv4)—GitHub user autocomplete left intentionally rough (see on-page problem statement). Calls `https://api.github.com/search/users` from the browser—respect [GitHub rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) for unauthenticated use.
+- **Interview scenarios hub** (`/scenarios`): Describes each exercise, time guidance, and deep-links into the app (no file paths).
+- **Hacker News** (`/`): Story list and comments drawer backed by the Firebase Hacker News API. Intentional issues include **feed switching via query params** and **re-dispatching comment loads** while the same story’s comments are already loading (see `/scenarios`).
+- **Explore Git users** (`/explore-git-users`): Exercise adapted from [angular-perks](https://github.com/surya-pabbineedi/angular-perks) / [StackBlitz](https://stackblitz.com/edit/angular-kitchen-sink-bxzyv4)—GitHub user autocomplete left intentionally rough; concrete goals on that page, summary on `/scenarios`.
 
 Facilitator implementation plans for screening exercises: [`plans/`](plans/).
 

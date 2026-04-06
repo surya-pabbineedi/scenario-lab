@@ -1,0 +1,152 @@
+<mat-drawer-container class="hn-page__shell" [hasBackdrop]="false">
+  <mat-drawer-content>
+    <main class="hn-page__main">
+      <header class="hn-page__title-row">
+        <a routerLink="/" class="hn-page__heading-link">
+          <h1 class="hn-page__heading">Hacker News</h1>
+        </a>
+        <nav class="hn-page__title-nav" aria-label="Story feed">
+          <a
+            class="hn-page__title-nav-link"
+            routerLink="/"
+            [queryParams]="{ feed: 'new' }"
+            [class.hn-page__title-nav-link--active]="activeFeed() === 'new'"
+          >new</a>
+          <a
+            class="hn-page__title-nav-link"
+            routerLink="/"
+            [queryParams]="{ feed: 'past' }"
+            [class.hn-page__title-nav-link--active]="activeFeed() === 'past'"
+          >past</a>
+          <a
+            class="hn-page__title-nav-link"
+            routerLink="/"
+            [queryParams]="{ feed: 'jobs' }"
+            [class.hn-page__title-nav-link--active]="activeFeed() === 'jobs'"
+          >jobs</a>
+        </nav>
+      </header>
+      <p class="hn-page__lede">{{ ledeText() }}</p>
+      @if (listStatus() === 'loading') {
+        <div class="hn-page__loading">
+          <mat-progress-spinner diameter="48" mode="indeterminate" />
+        </div>
+      } @else if (listError(); as err) {
+        <p class="hn-page__error" role="alert">{{ err }}</p>
+      } @else {
+        <div class="hn-page__story-list-scroll">
+          <ul class="hn-page__story-list" role="list">
+            @for (story of stories(); track story.id; let i = $index) {
+              <li
+                class="hn-page__story-row"
+                role="listitem"
+                [class.hn-page__story-row--selected]="selectedStoryId() === story.id"
+                tabindex="0"
+                (click)="onSelectStory(story.id)"
+                (keydown.enter)="onSelectStory(story.id)"
+                (keydown.space)="onSelectStory(story.id); $event.preventDefault()"
+              >
+                <span class="hn-page__story-rank" aria-hidden="true">{{ i + 1 }}.</span>
+                <div class="hn-page__story-body">
+                  <span class="hn-page__story-title">{{ story.title }}</span>
+                  <span class="hn-page__story-meta">
+                    @if (story.score != null) {
+                      {{ story.score }} points
+                    }
+                    @if (story.by) {
+                      · {{ story.by }}
+                    }
+                    @if (story.time) {
+                      · {{ story.time * 1000 | date: 'medium' }}
+                    }
+                  </span>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </main>
+  </mat-drawer-content>
+  @if (drawerOpen()) {
+    <mat-drawer
+      class="hn-page__drawer"
+      position="end"
+      mode="over"
+      [opened]="true"
+      (openedChange)="onDrawerOpenedChange($event)"
+    >
+      <div class="hn-page__drawer-inner">
+        @if (selectedStory(); as story) {
+          <header class="hn-page__drawer-header">
+            <div class="hn-page__drawer-header-row">
+              <div class="hn-page__drawer-header-text">
+                <h2 class="hn-page__drawer-title">{{ story.title }}</h2>
+                <p class="hn-page__drawer-sub">
+                  @if (story.score != null) {
+                    {{ story.score }} points
+                  }
+                  @if (story.by) {
+                    · {{ story.by }}
+                  }
+                  @if (story.time) {
+                    · {{ story.time * 1000 | date: 'medium' }}
+                  }
+                </p>
+              </div>
+              <button
+                matIconButton
+                type="button"
+                class="hn-page__drawer-close"
+                aria-label="Close drawer"
+                (click)="onCloseDrawer()"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          </header>
+          <mat-divider />
+          @if (story.url) {
+            <section class="hn-page__drawer-section" aria-label="Link">
+              <h3>Link</h3>
+              <p>
+                <a [href]="story.url" target="_blank" rel="noopener noreferrer">{{ story.url }}</a>
+              </p>
+            </section>
+            <mat-divider />
+          }
+          @if (story.text) {
+            <section class="hn-page__drawer-section" aria-label="Text">
+              <h3>Text</h3>
+              <div class="hn-page__html" [innerHTML]="safeHtml(story.text)"></div>
+            </section>
+            <mat-divider />
+          }
+          <section class="hn-page__drawer-section" aria-label="Comments">
+            <h3>Top-level comments</h3>
+            @if (commentsStatus() === 'loading') {
+              <mat-progress-spinner diameter="36" mode="indeterminate" />
+            } @else if (commentsError(); as err) {
+              <p class="hn-page__error" role="alert">{{ err }}</p>
+            } @else if (comments(); as list) {
+              @if (list.length === 0) {
+                <p class="hn-page__muted">No comments loaded (story may have no replies yet).</p>
+              } @else {
+                <mat-list role="list">
+                  @for (comment of list; track comment.id) {
+                    <mat-list-item role="listitem" class="hn-page__comment">
+                      <span matListItemTitle>{{ comment.by ?? 'unknown' }}</span>
+                      <div matListItemLine class="hn-page__html hn-page__comment-body" [innerHTML]="safeHtml(comment.text)"></div>
+                    </mat-list-item>
+                  }
+                </mat-list>
+              }
+            }
+          </section>
+        } @else {
+          <p class="hn-page__muted">Select a story to see details.</p>
+        }
+      </div>
+    </mat-drawer>
+  }
+</mat-drawer-container>

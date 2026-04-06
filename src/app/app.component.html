@@ -1,20 +1,32 @@
-<mat-sidenav-container class="app-shell">
-  <mat-sidenav #nav mode="over" position="start" class="app-nav" [autoFocus]="false">
-    <div class="app-nav-header mat-typography">Menu</div>
+<mat-sidenav-container class="app__shell">
+  <mat-sidenav #nav mode="over" position="start" class="app__nav" [autoFocus]="false">
+    <div class="app__nav-header mat-typography">Menu</div>
     <mat-nav-list>
       <a
         mat-list-item
-        routerLink="/"
-        routerLinkActive="app-nav-link--active"
+        class="app__nav-link"
+        routerLink="/scenarios"
+        routerLinkActive="app__nav-link--active"
         [routerLinkActiveOptions]="{ exact: true }"
         (click)="nav.close()"
       >
-        <span matListItemTitle>Users</span>
+        <span matListItemTitle>Interview scenarios</span>
       </a>
       <a
         mat-list-item
+        class="app__nav-link"
+        routerLink="/"
+        routerLinkActive="app__nav-link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="nav.close()"
+      >
+        <span matListItemTitle>Hacker News</span>
+      </a>
+      <a
+        mat-list-item
+        class="app__nav-link"
         routerLink="/explore-git-users"
-        routerLinkActive="app-nav-link--active"
+        routerLinkActive="app__nav-link--active"
         (click)="nav.close()"
       >
         <span matListItemTitle>Explore Git users</span>
@@ -22,8 +34,8 @@
     </mat-nav-list>
   </mat-sidenav>
 
-  <mat-sidenav-content class="app-sidenav-content">
-    <mat-toolbar color="primary" class="app-toolbar">
+  <mat-sidenav-content class="app__sidenav-content">
+    <mat-toolbar color="primary" class="app__toolbar">
       <button
         matIconButton
         type="button"
@@ -32,9 +44,9 @@
       >
         <mat-icon>menu</mat-icon>
       </button>
-      <span class="app-title">Scenario Lab</span>
+      <span class="app__title">Scenario Lab</span>
     </mat-toolbar>
-    <main class="app-main">
+    <main class="app__main">
       <router-outlet />
     </main>
   </mat-sidenav-content>

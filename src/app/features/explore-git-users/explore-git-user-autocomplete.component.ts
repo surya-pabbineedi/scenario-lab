@@ -17,6 +17,7 @@ import { GitHubUser } from './types/github-user.model';
  */
 @Component({
   selector: 'app-explore-git-user-autocomplete',
+  host: { class: 'git-user-autocomplete' },
   imports: [
     ReactiveFormsModule,
     AsyncPipe,
@@ -27,7 +28,7 @@ import { GitHubUser } from './types/github-user.model';
     MatIconModule,
   ],
   template: `
-    <mat-form-field class="control" appearance="fill">
+    <mat-form-field class="git-user-autocomplete__field" appearance="fill">
       <mat-label>Search users</mat-label>
       <input
         type="text"
@@ -36,12 +37,15 @@ import { GitHubUser } from './types/github-user.model';
         [formControl]="userFormControl"
         [matAutocomplete]="auto"
       />
-      <div matSuffix class="suffix">
+      <div matSuffix class="git-user-autocomplete__suffix">
         @if (searchingUsers) {
           <mat-spinner [diameter]="25" />
         }
         @if (noUsersMatched || failedToSearchUsers) {
-          <mat-icon [class.error]="failedToSearchUsers">error</mat-icon>
+          <mat-icon
+            class="git-user-autocomplete__icon"
+            [class.git-user-autocomplete__icon--error]="failedToSearchUsers"
+          >error</mat-icon>
         }
       </div>
       <mat-autocomplete
@@ -57,16 +61,16 @@ import { GitHubUser } from './types/github-user.model';
     </mat-form-field>
   `,
   styles: `
-    .control {
+    .git-user-autocomplete__field {
       padding-top: 1rem;
       width: 100%;
       max-width: 36rem;
     }
-    .suffix {
+    .git-user-autocomplete__suffix {
       display: flex;
       align-items: center;
     }
-    .error {
+    .git-user-autocomplete__icon--error {
       color: var(--mat-sys-error);
     }
   `,

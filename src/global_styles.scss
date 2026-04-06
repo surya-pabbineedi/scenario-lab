@@ -1,15 +1,55 @@
 /* Add application styles & imports to this file! */
 
+/* Global shape: 5px corners for M3 tokens (azure-blue). Keeps `corner-full` / `corner-none` for other components. */
+html {
+  --mat-sys-corner-extra-small: 5px;
+  --mat-sys-corner-small: 5px;
+  --mat-sys-corner-medium: 5px;
+  --mat-sys-corner-large: 5px;
+  --mat-sys-corner-extra-large: 5px;
+
+  --mat-sys-corner-extra-small-top: 5px 5px 0 0;
+  --mat-sys-corner-extra-large-top: 5px 5px 0 0;
+  --mat-sys-corner-large-top: 5px 5px 0 0;
+  --mat-sys-corner-large-start: 5px 0 0 5px;
+  --mat-sys-corner-large-end: 0 5px 5px 0;
+
+  /* Nav drawer items default to `--mat-sys-corner-full` (pill) via this token — override so they match 5px globals. */
+  --mat-list-active-indicator-shape: 5px;
+}
+
 body {
   font-family: Roboto, sans-serif;
   color: var(--mat-sys-on-surface);
 }
 
-/* Push drawer: flex children default to min-width:auto and clip overflow instead of shrinking. */
-.users-drawer-shell.mat-drawer-container {
+/* Hacker News: drawer container layout + end panel (Material host / inner live outside component encapsulation). */
+.hn-page__shell.mat-drawer-container {
   width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
 
   .mat-drawer-content {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .hn-page__drawer.mat-drawer {
+    width: min(100vw - 1rem, 36rem);
+    max-width: 100%;
+    border-radius: var(--mat-sys-corner-large) 0 0 var(--mat-sys-corner-large);
+    border-left: 1px solid var(--mat-sys-outline-variant);
+    background-color: var(--mat-sys-surface-container-low);
+    box-shadow:
+      -4px 0 16px rgba(0, 0, 0, 0.06),
+      -12px 0 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .hn-page__drawer .mat-drawer-inner-container {
+    padding: 0;
+    background-color: transparent;
   }
 }

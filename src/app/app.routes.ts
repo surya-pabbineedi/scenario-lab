@@ -2,9 +2,16 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: 'scenarios',
+    loadComponent: () =>
+      import('./features/scenarios/scenarios-page.component').then((m) => m.ScenariosPageComponent),
+  },
+  {
     path: '',
     loadComponent: () =>
-      import('./features/users/components/users-page.component').then((m) => m.UsersPageComponent),
+      import('./features/hacker-news/components/hacker-news-page.component').then(
+        (m) => m.HackerNewsPageComponent,
+      ),
   },
   {
     path: 'explore-git-users',
