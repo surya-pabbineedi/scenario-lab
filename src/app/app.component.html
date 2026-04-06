@@ -15,6 +15,16 @@
       <a
         mat-list-item
         class="app__nav-link"
+        routerLink="/acronym-exercise"
+        routerLinkActive="app__nav-link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="nav.close()"
+      >
+        <span matListItemTitle>Scenario 1 — Acronym (FP)</span>
+      </a>
+      <a
+        mat-list-item
+        class="app__nav-link"
         routerLink="/"
         routerLinkActive="app__nav-link--active"
         [routerLinkActiveOptions]="{ exact: true }"

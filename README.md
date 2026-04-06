@@ -23,8 +23,9 @@ yarn start
 ## What is already there
 
 - **Interview scenarios hub** (`/scenarios`): Describes each exercise, time guidance, and deep-links into the app (no file paths).
-- **Hacker News** (`/`): Story list and comments drawer backed by the Firebase Hacker News API. Intentional issues include **feed switching via query params** and **re-dispatching comment loads** while the same story’s comments are already loading (see `/scenarios`).
-- **Explore Git users** (`/explore-git-users`): Exercise adapted from [angular-perks](https://github.com/surya-pabbineedi/angular-perks) / [StackBlitz](https://stackblitz.com/edit/angular-kitchen-sink-bxzyv4)—GitHub user autocomplete left intentionally rough; concrete goals on that page, summary on `/scenarios`.
+- **Scenario 1 — Acronym exercise** (`/acronym-exercise`): TypeScript / functional-style coding task (phrase → acronym); stub lives in `src/app/features/acronym-exercise/`.
+- **Hacker News** (`/`): Story list and comments drawer backed by the Firebase Hacker News API. Intentional issues include **feed switching via query params** (scenario 2) and **re-dispatching comment loads** while the same story’s comments are already loading (scenario 3); see `/scenarios`.
+- **Explore Git users** (`/explore-git-users`): Scenario 4—exercise adapted from [angular-perks](https://github.com/surya-pabbineedi/angular-perks) / [StackBlitz](https://stackblitz.com/edit/angular-kitchen-sink-bxzyv4)—GitHub user autocomplete left intentionally rough; concrete goals on that page, summary on `/scenarios`.
 
 Facilitator implementation plans for screening exercises: [`plans/`](plans/).
 

@@ -27,8 +27,22 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
       </section>
       <mat-divider class="scenarios-page__divider" />
       <section class="scenarios-page__list" aria-label="Available scenarios">
+        <h2 class="scenarios-page__section-title">Where the problems live</h2>
+        <p class="scenarios-page__count">There are <strong>{{ scenarioCount }}</strong> scenarios below.</p>
         <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-1-title">
-          <h3 id="scenarios-scenario-1-title" class="scenarios-page__card-title">Scenario 1: Hacker News feed</h3>
+          <h3 id="scenarios-scenario-1-title" class="scenarios-page__card-title">Scenario 1: Phrase to acronym (functional TS)</h3>
+          <p>
+            <strong>Route:</strong> <code>/acronym-exercise</code>. Plain TypeScript logic, not an Angular bug hunt: implement
+            <code>phraseToAcronym</code> in the feature folder using a <strong>functional programming</strong> style.
+          </p>
+          <p>
+            <strong>Problem:</strong> derive a 2–4 letter uppercase acronym from a phrase; behavior is defined by the
+            examples on that page (multi-word phrases, single words, and edge cases like two-letter tokens).
+          </p>
+          <a mat-stroked-button color="primary" routerLink="/acronym-exercise">Open acronym exercise</a>
+        </article>
+        <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-2-title">
+          <h3 id="scenarios-scenario-2-title" class="scenarios-page__card-title">Scenario 2: Hacker News feed</h3>
           <p>
             <strong>Route:</strong> <code>/</code> (home). The story list is driven by the <code>feed</code> query parameter
             (try the <em>new</em>, <em>past</em>, and <em>jobs</em> links in the page header).
@@ -39,8 +53,8 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
           </p>
           <a mat-stroked-button color="primary" routerLink="/">Open Hacker News</a>
         </article>
-        <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-2-title">
-          <h3 id="scenarios-scenario-2-title" class="scenarios-page__card-title">Scenario 2: Hacker News comments (drawer)</h3>
+        <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-3-title">
+          <h3 id="scenarios-scenario-3-title" class="scenarios-page__card-title">Scenario 3: Hacker News comments (drawer)</h3>
           <p>
             <strong>Route:</strong> same as above (<code>/</code>). Open a story so the side drawer loads top-level comments.
           </p>
@@ -51,8 +65,8 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
           </p>
           <a mat-stroked-button color="primary" routerLink="/">Open Hacker News</a>
         </article>
-        <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-3-title">
-          <h3 id="scenarios-scenario-3-title" class="scenarios-page__card-title">Scenario 3: Explore Git users (autocomplete)</h3>
+        <article class="scenarios-page__card" aria-labelledby="scenarios-scenario-4-title">
+          <h3 id="scenarios-scenario-4-title" class="scenarios-page__card-title">Scenario 4: Explore Git users (autocomplete)</h3>
           <p>
             <strong>Route:</strong> <code>/explore-git-users</code>. The page repeats concrete goals (debouncing, min length,
             stale requests, parent notification).
@@ -129,5 +143,5 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
 export class ScenariosPageComponent {
   readonly minutesPerScenario = DEFAULT_MINUTES_PER_SCENARIO;
   /** Keep in sync with the number of scenario cards below. */
-  readonly scenarioCount = 3;
+  readonly scenarioCount = 4;
 }

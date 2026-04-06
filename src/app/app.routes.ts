@@ -20,4 +20,11 @@ export const routes: Routes = [
         (m) => m.ExploreGitUsersPageComponent,
       ),
   },
+  {
+    path: 'acronym-exercise',
+    loadComponent: () =>
+      import('./features/acronym-exercise/acronym-exercise-page.component').then(
+        (m) => m.AcronymExercisePageComponent,
+      ),
+  },
 ];

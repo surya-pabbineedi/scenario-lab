@@ -5,7 +5,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build"
+    "build": "ng build",
+    "test": "ng test demo --watch=false",
+    "test:watch": "ng test demo",
+    "test:coverage": "ng test demo --watch=false --coverage"
   },
   "dependencies": {
     "@angular/animations": "21.1.0",
@@ -26,6 +29,8 @@
     "@angular/build": "^21.1.0",
     "@angular/cli": "^21.1.0",
     "@angular/compiler-cli": "^21.1.0",
-    "typescript": "^5.9.3"
+    "jsdom": "^26.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.8"
   }
 }
