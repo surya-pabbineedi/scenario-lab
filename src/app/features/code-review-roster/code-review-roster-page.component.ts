@@ -34,7 +34,7 @@ export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
   private refreshTimer: ReturnType<typeof setInterval> | undefined;
 
   ngOnInit(): void {
-    fromEvent(globalThis, 'resize').subscribe(() => {});
+    fromEvent(globalThis, 'resize').subscribe();
     this.refreshTimer = setInterval(() => {
       this.fetchUsers(false);
     }, 60_000);
