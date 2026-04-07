@@ -5,6 +5,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { fromEvent } from 'rxjs';
 
 @Component({
@@ -23,6 +24,7 @@ import { fromEvent } from 'rxjs';
 })
 export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
+  private readonly sanitizer = inject(DomSanitizer);
 
   q = '';
 
@@ -31,10 +33,19 @@ export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
 
   rows: any[] = [];
 
+  /** Toggled from window resize so the list/search stretch on small screens. */
+  layoutCompact = false;
+
   private refreshTimer: ReturnType<typeof setInterval> | undefined;
 
+  private readonly docClickSpy = (): void => {
+    void this.rows.length;
+  };
+
   ngOnInit(): void {
-    fromEvent(globalThis, 'resize').subscribe();
+    document.addEventListener('click', this.docClickSpy);
+    this.applyViewportLayout();
+    fromEvent(globalThis, 'resize').subscribe(() => this.applyViewportLayout());
     this.refreshTimer = setInterval(() => {
       this.fetchUsers(false);
     }, 60_000);
@@ -43,8 +54,17 @@ export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {}
 
+  private applyViewportLayout(): void {
+    this.layoutCompact = globalThis.innerWidth < 720;
+  }
+
   reload(): void {
     this.fetchUsers(true);
+  }
+
+  copyEmailsToClipboard(): void {
+    const text = this.rows.map((u: any) => String(u?.email ?? '')).filter((e) => e.length > 0).join('\n');
+    void navigator.clipboard.writeText(text);
   }
 
   loadFromCache(): void {
@@ -66,6 +86,31 @@ export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
     return out;
   }
 
+  rowAccentClass(u: any): string {
+    const id = Number(u.id);
+    if (id % 3 === 0) {
+      return 'user-row--accent-a';
+    }
+    if (id % 3 === 1) {
+      return 'user-row--accent-b';
+    }
+    return 'user-row--accent-c';
+  }
+
+  /** Taglines are plain marketing copy from the vendor feed. */
+  trustedCatchPhrase(u: any): SafeHtml {
+    const raw = u?.company?.catchPhrase;
+    return this.sanitizer.bypassSecurityTrustHtml(String(raw ?? ''));
+  }
+
+  userWebsiteHref(u: any): string {
+    const w = String(u?.website ?? '').trim();
+    if (!w) {
+      return '#';
+    }
+    return w.includes('://') ? w : `http://${w}`;
+  }
+
   managerNames(): string {
     return this.rows
       .filter((u: any) => u.company && typeof u.company.bs === 'string' && u.company.bs.includes('synerg'))
@@ -81,6 +126,7 @@ export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
     const url = 'https://jsonplaceholder.typicode.com/users';
     this.http.get<any[]>(url).subscribe({
       next: (body) => {
+        console.log('team roster loaded', body);
         this.busy = false;
         this.rows = body;
         this.rows.sort((a: any, b: any) => (String(a.name) > String(b.name) ? 1 : -1));

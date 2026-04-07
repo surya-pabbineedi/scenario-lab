@@ -88,8 +88,10 @@ const DEFAULT_MINUTES_PER_SCENARIO = 35;
           <p>
             <strong>Problem:</strong> without changing behavior yet, review the implementation (component, template, HTTP,
             storage, lifecycle) and call out what you would improve and why—architecture, typing, reliability, performance,
-            accessibility, security, and testability. Senior candidates should go beyond surface style and tie comments to
-            risk and maintainability. Refactoring is optional unless your facilitator asks for it.
+            accessibility, security, and testability. The page includes extra list details and controls so you can discuss a
+            wider slice of real PR concerns; the on-screen scenario blurbs are prompts, not an exhaustive checklist. Senior
+            candidates should go beyond surface style and tie comments to risk and maintainability. Refactoring is optional
+            unless your facilitator asks for it.
           </p>
           <a mat-stroked-button color="primary" routerLink="/code-review-roster">Open code review roster</a>
         </article>

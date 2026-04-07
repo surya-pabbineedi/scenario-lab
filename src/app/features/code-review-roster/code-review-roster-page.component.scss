@@ -4,6 +4,16 @@
     border-bottom: 2px solid #3949ab;
   }
 
+  .shell--compact {
+    max-width: none;
+  }
+
+  .layout-hint {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    color: #757575;
+  }
+
   .headline {
     margin: 0 0 0.5rem;
     font-size: 1.5rem;
@@ -113,6 +123,27 @@
     color: #616161;
   }
 
+  .user-tagline {
+    margin: 0.35rem 0 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: #757575;
+  }
+
+  .user-site {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .user-row--accent-a .user-name {
+    text-decoration: underline;
+  }
+
+  .user-row--accent-b .user-meta {
+    font-style: italic;
+  }
+
   .manager-hint {
     margin: 1rem 0 0;
     font-size: 0.875rem;
@@ -125,4 +156,9 @@
   p {
     margin-block: 0.85rem 1.35rem !important;
     line-height: 1.85 !important;
+  }
+
+  a {
+    color: #3949ab !important;
+    text-decoration: underline !important;
   }
