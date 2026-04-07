@@ -14,6 +14,14 @@ This document is for **interviewers and facilitators**. It lists intentional pro
 
 ---
 
+## Inputs, `ngOnChanges`, and router binding
+
+- **`withComponentInputBinding()`** is enabled in **`main.ts`** so **`data.pageHeading`** and the **`stamp`** query param bind to **`@Input()`** properties on this component. That is fine when intentional, but teams should watch for **name collisions** between query keys / **`data`** keys and **`@Input()`** names on **other** routed components.
+- **`ngOnChanges` reassigns `pageHeading`**, an **`@Input()`**, from inside the child—**one-way data flow** is broken: the router’s value and the field the template reads can **diverge**, and revisiting the route can **stack** transformations if the guard (`includes('—')`) ever fails to match.
+- **`ngOnChanges` calls `fetchUsers(true)`** when **`stamp`** changes (not on the first change). Wiring **HTTP** to input churn is brittle (hard to test, easy to double-load with other lifecycle hooks, surprising when only the URL query changes).
+
+---
+
 ## HTTP behavior and races
 
 - **No request cancellation or deduplication.** Rapid **Reload** clicks or interval + manual reload can overlap; a **slower** response can finish **after** a **newer** one and overwrite **`rows`** (stale result wins).
@@ -104,4 +112,4 @@ This document is for **interviewers and facilitators**. It lists intentional pro
 
 ## Summary for scoring (senior)
 
-Strong candidates typically mention: **subscription + interval + resize + document click teardown**, **stale HTTP / in-flight HTTP handlers**, **template-driven CD cost** (including per-row helpers), **`track` by stable id (not `$index` when filtering)**, **typing/validation**, **sort mutating in place**, **localStorage robustness**, **sanitizer bypass + `innerHTML`**, **unvalidated `href`**, **`target="_blank"` without `rel`**, **clipboard robustness**, **`<div>`-as-button and a11y**, **`ViewEncapsulation.None` + global `p` / `a` rules**, **hex soup vs tokens/theming**, **verbose logging of payloads**, and **splitting concerns** for testability—prioritized by **risk** (leaks, wrong data on screen, exclusion, cross-route CSS, XSS) over style-only nits.
+Strong candidates typically mention: **subscription + interval + resize + document click teardown**, **stale HTTP / in-flight HTTP handlers**, **`ngOnChanges` side effects and reassigning `@Input()`** / router **`withComponentInputBinding`** trade-offs, **template-driven CD cost** (including per-row helpers), **`track` by stable id (not `$index` when filtering)**, **typing/validation**, **sort mutating in place**, **localStorage robustness**, **sanitizer bypass + `innerHTML`**, **unvalidated `href`**, **`target="_blank"` without `rel`**, **clipboard robustness**, **`<div>`-as-button and a11y**, **`ViewEncapsulation.None` + global `p` / `a` rules**, **hex soup vs tokens/theming**, **verbose logging of payloads**, and **splitting concerns** for testability—prioritized by **risk** (leaks, wrong data on screen, exclusion, cross-route CSS, XSS) over style-only nits.

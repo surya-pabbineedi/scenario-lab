@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { AppComponent } from './app/app.component';
@@ -14,7 +14,7 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideHttpClient(),
     provideAnimationsAsync(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     provideStore({ hackerNews: hackerNewsReducer, hackerNewsUi: hackerNewsUiReducer }),
     provideEffects([HackerNewsEffects]),
   ],

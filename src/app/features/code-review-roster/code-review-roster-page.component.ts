@@ -1,6 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, OnDestroy, OnInit, ViewEncapsulation, inject } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  SimpleChanges,
+  ViewEncapsulation,
+  inject,
+} from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -22,9 +31,12 @@ import { fromEvent } from 'rxjs';
   styleUrl: './code-review-roster-page.component.scss',
   encapsulation: ViewEncapsulation.None,
 })
-export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
+export class CodeReviewRosterPageComponent implements OnInit, OnDestroy, OnChanges {
   private readonly http = inject(HttpClient);
   private readonly sanitizer = inject(DomSanitizer);
+
+  @Input() pageHeading = 'Team roster (demo)';
+  @Input() stamp = '';
 
   q = '';
 
@@ -33,7 +45,6 @@ export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
 
   rows: any[] = [];
 
-  /** Toggled from window resize so the list/search stretch on small screens. */
   layoutCompact = false;
 
   private refreshTimer: ReturnType<typeof setInterval> | undefined;
@@ -41,6 +52,21 @@ export class CodeReviewRosterPageComponent implements OnInit, OnDestroy {
   private readonly docClickSpy = (): void => {
     void this.rows.length;
   };
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['pageHeading']?.currentValue != null) {
+      const raw = String(changes['pageHeading'].currentValue);
+      this.pageHeading = raw.includes('—') ? raw : `${raw.trim()} — roster view`;
+    }
+    const stampChange = changes['stamp'];
+    if (
+      stampChange &&
+      !stampChange.firstChange &&
+      String(stampChange.currentValue ?? '') !== String(stampChange.previousValue ?? '')
+    ) {
+      this.fetchUsers(true);
+    }
+  }
 
   ngOnInit(): void {
     document.addEventListener('click', this.docClickSpy);
