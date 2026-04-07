@@ -21,13 +21,6 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'acronym-exercise',
-    loadComponent: () =>
-      import('./features/acronym-exercise/acronym-exercise-page.component').then(
-        (m) => m.AcronymExercisePageComponent,
-      ),
-  },
-  {
     path: 'code-review-roster',
     loadComponent: () =>
       import('./features/code-review-roster/code-review-roster-page.component').then(
