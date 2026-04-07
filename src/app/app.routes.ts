@@ -26,5 +26,6 @@ export const routes: Routes = [
       import('./features/code-review-roster/code-review-roster-page.component').then(
         (m) => m.CodeReviewRosterPageComponent,
       ),
+    data: { pageHeading: 'Team roster (demo)' },
   },
 ];
